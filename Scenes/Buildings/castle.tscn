@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cdxxw04gr3meh"]
+
+[ext_resource type="Texture2D" uid="uid://dldksdw2n5fiv" path="res://Sprites/Buildings/Castle.png" id="1_3na7f"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rk763"]
+radius = 53.0
+
+[node name="Castle" type="Area2D" unique_id=2023793993]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=66307844]
+texture = ExtResource("1_3na7f")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1011717095]
+position = Vector2(0, 5)
+shape = SubResource("CircleShape2D_rk763")

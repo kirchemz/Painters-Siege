@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://cux8y8yirxd0u"]
+
+[ext_resource type="Texture2D" uid="uid://ccaqj4aevfyih" path="res://Sprites/UI/UI Box 1.png" id="1_wjcnl"]
+[ext_resource type="Texture2D" uid="uid://dkvo1effx1hib" path="res://Sprites/UI/Sword Button.png" id="2_cwb3i"]
+[ext_resource type="FontFile" uid="uid://c6v6fenr80u7r" path="res://Misc/Jersey_10/Jersey10-Regular.ttf" id="3_6k43p"]
+
+[node name="Main Panel" type="Control" unique_id=957007034]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=910762202]
+layout_mode = 0
+offset_left = 70.0
+offset_top = 518.0
+offset_right = 640.7698
+offset_bottom = 582.0
+scale = Vector2(1.6188664, 1.6188664)
+texture = ExtResource("1_wjcnl")
+patch_margin_left = 32
+patch_margin_top = 32
+patch_margin_right = 32
+patch_margin_bottom = 32
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=1107671309]
+layout_mode = 0
+offset_left = 922.00006
+offset_top = 460.00003
+offset_right = 986.00006
+offset_bottom = 524.0
+scale = Vector2(3.432572, 3.432572)
+texture_normal = ExtResource("2_cwb3i")
+
+[node name="Label" type="Label" parent="TextureButton" unique_id=372959049]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 28.0
+offset_right = 6775.9404
+offset_bottom = 1086.0
+scale = Vector2(0.0073844986, 0.0073844986)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_6k43p")
+theme_override_font_sizes/font_size = 986
+text = "Start Siege"
+horizontal_alignment = 1

@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://c16h4sm3g6bcd"]
+
+[ext_resource type="Script" uid="uid://cu1jw0s8nov0h" path="res://Scripts/Worlds/main.gd" id="1_a8pps"]
+[ext_resource type="Texture2D" uid="uid://csora8sabwbco" path="res://Sprites/Buildings/Field.png" id="1_msvm5"]
+[ext_resource type="PackedScene" uid="uid://cdxxw04gr3meh" path="res://Scenes/Buildings/castle.tscn" id="2_rt6fk"]
+[ext_resource type="PackedScene" uid="uid://cux8y8yirxd0u" path="res://UI/main_panel.tscn" id="3_rt6fk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a8pps"]
+
+[node name="Main" type="Node2D" unique_id=1640357379]
+script = ExtResource("1_a8pps")
+
+[node name="Field" type="Area2D" parent="." unique_id=1744571101]
+
+[node name="NinePatchRect" type="NinePatchRect" parent="Field" unique_id=377571172]
+offset_left = -576.0
+offset_top = -324.0
+offset_right = 576.0
+offset_bottom = 324.0
+texture = ExtResource("1_msvm5")
+patch_margin_left = 32
+patch_margin_top = 32
+patch_margin_right = 32
+patch_margin_bottom = 32
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Field" unique_id=1857664812]
+shape = SubResource("RectangleShape2D_a8pps")
+
+[node name="Castle" parent="." unique_id=2023793993 instance=ExtResource("2_rt6fk")]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1940905280]
+
+[node name="Paint Panel" parent="Camera2D" unique_id=957007034 instance=ExtResource("3_rt6fk")]
+offset_left = -576.0
+offset_top = -324.0
+offset_right = -576.0
+offset_bottom = -324.0

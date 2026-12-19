@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://cs2xhblgyam18"]
+
+[ext_resource type="Texture2D" uid="uid://bw53e4g5ynljc" path="res://Sprites/Spawn Point.png" id="1_4qm1b"]
+[ext_resource type="Script" uid="uid://du7n8tlf4ckjj" path="res://Scripts/Spawn Point/spawn_point.gd" id="1_e5i8h"]
+[ext_resource type="FontFile" uid="uid://c6v6fenr80u7r" path="res://Misc/Jersey_10/Jersey10-Regular.ttf" id="2_e5i8h"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_e5i8h"]
+radius = 31.06445
+
+[node name="Spawn Point" type="Node2D" unique_id=1017338904]
+script = ExtResource("1_e5i8h")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=19685183]
+scale = Vector2(0.44370365, 0.44370365)
+texture = ExtResource("1_4qm1b")
+
+[node name="Label" type="Label" parent="." unique_id=1438545971]
+offset_left = -13.999998
+offset_top = -13.0
+offset_right = 299.47406
+offset_bottom = 271.0
+scale = Vector2(0.09200357, 0.09200357)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_e5i8h")
+theme_override_font_sizes/font_size = 264
+text = "1"
+horizontal_alignment = 1
+
+[node name="Spawn" type="Area2D" parent="." unique_id=1935883340]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Spawn" unique_id=534021563]
+shape = SubResource("CircleShape2D_e5i8h")
+
+[connection signal="area_entered" from="Spawn" to="." method="_on_spawn_area_entered"]
