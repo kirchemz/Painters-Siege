@@ -33,18 +33,22 @@ func _process(_delta: float) -> void:
 		var palette
 		if current_color == "Red":
 			palette = load("res://Sprites/Paint Bucket/Palettes/Red.png")
+			paint_instance.get_node("Environment").texture = load("res://Sprites/Paint Bucket/Environment/Volcano.png")
 		if current_color == "Blue":
 			palette = load("res://Sprites/Paint Bucket/Palettes/Blue.png")
 		if current_color == "Yellow":
 			palette = load("res://Sprites/Paint Bucket/Palettes/Yellow.png")
 		if current_color == "Green":
 			palette = load("res://Sprites/Paint Bucket/Palettes/Green.png")
-			if randi_range(0, 11) == 6:
-				paint_instance.get_node("Environment").texture = load("res://Sprites/Paint Bucket/Environment/Trees.png")
+			paint_instance.get_node("Environment").texture = load("res://Sprites/Paint Bucket/Environment/Trees.png")
 		if current_color == "Orange":
 			palette = load("res://Sprites/Paint Bucket/Palettes/Orange.png")
 		if current_color == "Magenta":
 			palette = load("res://Sprites/Paint Bucket/Palettes/Magneta.png")
+		
+		if randi_range(0, 11) == 6:
+				paint_instance.get_node("Environment").show()
+		
 		paint_instance.get_node("Sprite2D2").material = PaletteMaterial.new()
 		paint_instance.get_node("Sprite2D").material = PaletteMaterial.new()
 		paint_instance.get_node("Sprite2D2").material.palette = palette

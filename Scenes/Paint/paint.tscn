@@ -30,6 +30,7 @@ scale = Vector2(2.8347287, 2.8347287)
 texture = ExtResource("3_20vas")
 
 [node name="Environment" type="Sprite2D" parent="." unique_id=1309218197]
+visible = false
 z_index = 2
 position = Vector2(0, -11)
 scale = Vector2(0.3486091, 0.3486091)
