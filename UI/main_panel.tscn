@@ -1,8 +1,15 @@
 [gd_scene format=3 uid="uid://cux8y8yirxd0u"]
 
-[ext_resource type="Texture2D" uid="uid://ccaqj4aevfyih" path="res://Sprites/UI/UI Box 1.png" id="1_wjcnl"]
-[ext_resource type="Texture2D" uid="uid://dkvo1effx1hib" path="res://Sprites/UI/Sword Button.png" id="2_cwb3i"]
+[ext_resource type="Script" uid="uid://bbxe581s6ggfs" path="res://UI/main_panel.gd" id="1_jhoqc"]
+[ext_resource type="Texture2D" uid="uid://jthxtv7cp6hw" path="res://Sprites/Buildings/Horizantal Scroll.png" id="1_wjcnl"]
+[ext_resource type="Texture2D" uid="uid://b7mhpxa451wo1" path="res://Sprites/Buildings/Verticle Scroll.png" id="2_4kn8y"]
 [ext_resource type="FontFile" uid="uid://c6v6fenr80u7r" path="res://Misc/Jersey_10/Jersey10-Regular.ttf" id="3_6k43p"]
+[ext_resource type="Texture2D" uid="uid://cw4b30ud40l07" path="res://Sprites/Paint Bucket/Paint Bucket.png" id="4_7ica7"]
+[ext_resource type="Texture2D" uid="uid://ce1j7ifmyqx8d" path="res://Sprites/UI/UI Box 2.png" id="4_jhoqc"]
+[ext_resource type="Texture2D" uid="uid://dequ3fau4j5ow" path="res://Sprites/Troops/Spawn Point.png" id="5_jhoqc"]
+[ext_resource type="Texture2D" uid="uid://4ww67w70ighn" path="res://Sprites/Paint Bucket/Paint Mixer.png" id="7_0g8da"]
+[ext_resource type="Texture2D" uid="uid://ceplltuea48uw" path="res://Sprites/Coin.png" id="8_4sr1f"]
+[ext_resource type="PackedScene" uid="uid://c0gp4xfbe6gtw" path="res://Scenes/Paint Mix/paint_mix.tscn" id="10_imf8n"]
 
 [node name="Main Panel" type="Control" unique_id=957007034]
 layout_mode = 3
@@ -11,13 +18,14 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_jhoqc")
 
-[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=910762202]
+[node name="Editing Panel" type="NinePatchRect" parent="." unique_id=910762202]
 layout_mode = 0
-offset_left = 70.0
-offset_top = 518.0
-offset_right = 640.7698
-offset_bottom = 582.0
+offset_left = 8.0
+offset_top = 533.0
+offset_right = 710.3433
+offset_bottom = 599.7133
 scale = Vector2(1.6188664, 1.6188664)
 texture = ExtResource("1_wjcnl")
 patch_margin_left = 32
@@ -25,24 +33,135 @@ patch_margin_top = 32
 patch_margin_right = 32
 patch_margin_bottom = 32
 
-[node name="TextureButton" type="TextureButton" parent="." unique_id=1107671309]
+[node name="Label" type="Label" parent="Editing Panel" unique_id=1610740371]
 layout_mode = 0
-offset_left = 922.00006
-offset_top = 460.00003
-offset_right = 986.00006
-offset_bottom = 524.0
-scale = Vector2(3.432572, 3.432572)
-texture_normal = ExtResource("2_cwb3i")
+offset_right = 4792.86
+offset_bottom = 411.0
+scale = Vector2(0.14628175, 0.14628175)
+theme_override_colors/font_color = Color(0, 0, 0, 0.2901961)
+theme_override_fonts/font = ExtResource("3_6k43p")
+theme_override_font_sizes/font_size = 383
+text = "Click an edit option to use"
+horizontal_alignment = 1
 
-[node name="Label" type="Label" parent="TextureButton" unique_id=372959049]
+[node name="Details" type="NinePatchRect" parent="." unique_id=1102115324]
 layout_mode = 0
-offset_left = 5.0
-offset_top = 28.0
-offset_right = 6775.9404
-offset_bottom = 1086.0
-scale = Vector2(0.0073844986, 0.0073844986)
+offset_left = 8.0
+offset_top = 10.0
+offset_right = 116.718056
+offset_bottom = 326.88843
+scale = Vector2(1.6188664, 1.6188664)
+texture = ExtResource("2_4kn8y")
+patch_margin_left = 32
+patch_margin_top = 32
+patch_margin_right = 32
+patch_margin_bottom = 32
+
+[node name="Wave" type="Label" parent="Details" unique_id=551016704]
+layout_mode = 0
+offset_left = 1.2354323
+offset_top = 22.8555
+offset_right = 1128.8201
+offset_bottom = 341.8555
+scale = Vector2(0.08929506, 0.08929506)
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("3_6k43p")
-theme_override_font_sizes/font_size = 986
-text = "Start Siege"
+theme_override_font_sizes/font_size = 297
+text = "Wave - 5"
 horizontal_alignment = 1
+
+[node name="Gold" type="Label" parent="Details" unique_id=1993777591]
+layout_mode = 0
+offset_left = 1.2354323
+offset_top = 52.505875
+offset_right = 1128.8201
+offset_bottom = 371.50586
+scale = Vector2(0.070220836, 0.070220836)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_6k43p")
+theme_override_font_sizes/font_size = 297
+text = " - 10"
+horizontal_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="Details/Gold" unique_id=1702105185]
+position = Vector2(211.12234, 158.34177)
+scale = Vector2(9.175756, 9.175756)
+texture = ExtResource("8_4sr1f")
+
+[node name="Troops" type="Label" parent="Details" unique_id=1075879887]
+layout_mode = 0
+offset_left = 1.2354323
+offset_top = 81.53854
+offset_right = 1128.8201
+offset_bottom = 400.53854
+scale = Vector2(0.070220836, 0.070220836)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_6k43p")
+theme_override_font_sizes/font_size = 297
+text = " - 10"
+horizontal_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="Details/Troops" unique_id=1095445117]
+position = Vector2(211.12234, 158.34177)
+scale = Vector2(7.2795677, 7.2795677)
+texture = ExtResource("5_jhoqc")
+
+[node name="Paint" type="TextureButton" parent="." unique_id=683720886]
+layout_mode = 0
+offset_left = 57.000004
+offset_top = 218.0
+offset_right = 121.0
+offset_bottom = 282.0
+scale = Vector2(1.2448395, 1.2448395)
+pivot_offset = Vector2(32, 32)
+texture_normal = ExtResource("4_jhoqc")
+
+[node name="Sprite2D" type="Sprite2D" parent="Paint" unique_id=1493086621]
+position = Vector2(32.132652, 32.132652)
+scale = Vector2(1.4385924, 1.4385924)
+texture = ExtResource("4_7ica7")
+
+[node name="Troops" type="TextureButton" parent="." unique_id=2051603908]
+layout_mode = 0
+offset_left = 57.000004
+offset_top = 321.00003
+offset_right = 121.0
+offset_bottom = 385.00003
+scale = Vector2(1.2448395, 1.2448395)
+pivot_offset = Vector2(32, 32)
+texture_normal = ExtResource("4_jhoqc")
+
+[node name="Sprite2D" type="Sprite2D" parent="Troops" unique_id=1256960632]
+position = Vector2(32.132652, 32.132652)
+scale = Vector2(0.677863, 0.677863)
+texture = ExtResource("5_jhoqc")
+
+[node name="Paint Mix" type="TextureButton" parent="." unique_id=1690344301]
+layout_mode = 0
+offset_left = 57.0
+offset_top = 423.0
+offset_right = 121.0
+offset_bottom = 487.0
+scale = Vector2(1.245, 1.245)
+pivot_offset = Vector2(32, 32)
+texture_normal = ExtResource("4_jhoqc")
+
+[node name="Sprite2D" type="Sprite2D" parent="Paint Mix" unique_id=652849118]
+position = Vector2(32.132652, 32.132652)
+scale = Vector2(0.86191183, 0.86191183)
+texture = ExtResource("7_0g8da")
+
+[node name="Paint Mix2" parent="." unique_id=1474379258 instance=ExtResource("10_imf8n")]
+visible = false
+z_index = 10
+layout_mode = 0
+
+[connection signal="button_down" from="Paint" to="." method="_on_paint_button_down"]
+[connection signal="button_up" from="Paint" to="." method="_on_paint_button_up"]
+[connection signal="pressed" from="Paint" to="." method="_on_paint_pressed"]
+[connection signal="button_down" from="Troops" to="." method="_on_troops_button_down"]
+[connection signal="button_up" from="Troops" to="." method="_on_troops_button_up"]
+[connection signal="pressed" from="Troops" to="." method="_on_troops_pressed"]
+[connection signal="button_down" from="Paint Mix" to="." method="_on_paint_mix_button_down"]
+[connection signal="button_up" from="Paint Mix" to="." method="_on_paint_mix_button_up"]
+[connection signal="pressed" from="Paint Mix" to="." method="_on_paint_mix_pressed"]

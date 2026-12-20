@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://cux8y8yirxd0u" path="res://UI/main_panel.tscn" id="3_rt6fk"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_a8pps"]
+size = Vector2(958, 516)
 
 [node name="Main" type="Node2D" unique_id=1640357379]
 script = ExtResource("1_a8pps")
@@ -13,10 +14,10 @@ script = ExtResource("1_a8pps")
 [node name="Field" type="Area2D" parent="." unique_id=1744571101]
 
 [node name="NinePatchRect" type="NinePatchRect" parent="Field" unique_id=377571172]
-offset_left = -576.0
-offset_top = -324.0
-offset_right = 576.0
-offset_bottom = 324.0
+offset_left = -387.0
+offset_top = -317.0
+offset_right = 572.0
+offset_bottom = 200.0
 texture = ExtResource("1_msvm5")
 patch_margin_left = 32
 patch_margin_top = 32
@@ -24,9 +25,12 @@ patch_margin_right = 32
 patch_margin_bottom = 32
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Field" unique_id=1857664812]
+position = Vector2(91, -59)
 shape = SubResource("RectangleShape2D_a8pps")
 
 [node name="Castle" parent="." unique_id=2023793993 instance=ExtResource("2_rt6fk")]
+position = Vector2(83.00001, -73)
+scale = Vector2(1.6029096, 1.6029096)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1940905280]
 
@@ -35,3 +39,6 @@ offset_left = -576.0
 offset_top = -324.0
 offset_right = -576.0
 offset_bottom = -324.0
+
+[connection signal="mouse_entered" from="Field" to="." method="_on_field_mouse_entered"]
+[connection signal="mouse_exited" from="Field" to="." method="_on_field_mouse_exited"]

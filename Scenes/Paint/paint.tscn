@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://ujrpf64r2ah"]
+
+[ext_resource type="Script" uid="uid://vrs1twpulcy0" path="res://addons/PaletteSwapShader/PaletteMaterial.gd" id="1_aswmq"]
+[ext_resource type="Script" uid="uid://cb87cpoejlx7v" path="res://Scenes/Paint/paint.gd" id="1_gbwaf"]
+[ext_resource type="Texture2D" uid="uid://cl347b1w725h5" path="res://Sprites/Paint/Paint Outline.png" id="2_gbwaf"]
+[ext_resource type="Texture2D" uid="uid://bruadlhs2gkic" path="res://Sprites/Paint/Paint Filling.png" id="3_20vas"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_aswmq"]
+radius = 6.0384064
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_x3y8b"]
+script = ExtResource("1_aswmq")
+metadata/_custom_type_script = "uid://vrs1twpulcy0"
+
+[node name="Paint" type="Area2D" unique_id=2028990672]
+script = ExtResource("1_gbwaf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=368977893]
+scale = Vector2(2.8347287, 2.8347287)
+shape = SubResource("CircleShape2D_aswmq")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1566371100]
+scale = Vector2(2.8347287, 2.8347287)
+texture = ExtResource("2_gbwaf")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=950595433]
+z_index = 1
+material = SubResource("ShaderMaterial_x3y8b")
+scale = Vector2(2.8347287, 2.8347287)
+texture = ExtResource("3_20vas")
+
+[node name="Environment" type="Sprite2D" parent="." unique_id=1309218197]
+z_index = 2
+position = Vector2(0, -11)
+scale = Vector2(0.3486091, 0.3486091)
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
