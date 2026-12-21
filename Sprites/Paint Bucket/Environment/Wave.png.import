@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ddhu1ei1ralhy"
-path="res://.godot/imported/Magneta.png-7c4413de581e5778e42ea88b4b871887.ctex"
+uid="uid://ktryb06so8bp"
+path="res://.godot/imported/Wave.png-80beea9040c8c9ce66aacd1db5f9953e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Paint Bucket/Palettes/Magneta.png"
-dest_files=["res://.godot/imported/Magneta.png-7c4413de581e5778e42ea88b4b871887.ctex"]
+source_file="res://Sprites/Paint Bucket/Environment/Wave.png"
+dest_files=["res://.godot/imported/Wave.png-80beea9040c8c9ce66aacd1db5f9953e.ctex"]
 
 [params]
 

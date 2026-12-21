@@ -15,39 +15,83 @@ func _ready() -> void:
 	spawn_enemies()
 
 func _process(_delta: float) -> void:
-	if Input.is_action_pressed("Paint") and painting and mouse_in_field and Globals.red_left > 0:
+	if Input.is_action_pressed("Paint") and painting and mouse_in_field:
+		if current_color == "Red"and Globals.red_left <= 0:
+			return
+		if current_color == "Blue"and Globals.blue_left <= 0:
+			return
+		if current_color == "Yellow"and Globals.yellow_left <= 0:
+			return
+		if current_color == "Green"and Globals.green_left <= 0:
+			return
+		if current_color == "Navy"and Globals.navy_left <= 0:
+			return
+		if current_color == "White"and Globals.white_left <= 0:
+			return
+		if current_color == "Pink"and Globals.pink_left <= 0:
+			return
+		if current_color == "Orange"and Globals.orange_left <= 0:
+			return
+		if current_color == "Black"and Globals.black_left <= 0:
+			return
+		if current_color == "Light Blue"and Globals.light_blue_left <= 0:
+			return
 		var paint = preload("res://Scenes/Paint/paint.tscn")
 		var paint_instance = paint.instantiate()
 		if current_color == "Red":
 			Globals.red_left -= paint_bucket_size
+		if current_color == "Pink":
+			Globals.pink_left -= paint_bucket_size
 		if current_color == "Blue":
 			Globals.blue_left -= paint_bucket_size
 		if current_color == "Yellow":
 			Globals.yellow_left -= paint_bucket_size
-		if current_color == "Orange":
-			Globals.orange_left -= paint_bucket_size
+		if current_color == "White":
+			Globals.white_left -= paint_bucket_size
 		if current_color == "Green":
 			Globals.green_left -= paint_bucket_size
-		if current_color == "Magenta":
-			Globals.magenta_left -= paint_bucket_size
+		if current_color == "Navy":
+			Globals.navy_left -= paint_bucket_size
+		if current_color == "Black":
+			Globals.black_left -= paint_bucket_size
+		if current_color == "Orange":
+			Globals.orange_left -= paint_bucket_size
+		if current_color == "Light Blue":
+			Globals.light_blue_left -= paint_bucket_size
 		var palette
 		if current_color == "Red":
 			palette = load("res://Sprites/Paint Bucket/Palettes/Red.png")
 			paint_instance.get_node("Environment").texture = load("res://Sprites/Paint Bucket/Environment/Volcano.png")
 		if current_color == "Blue":
 			palette = load("res://Sprites/Paint Bucket/Palettes/Blue.png")
+			paint_instance.get_node("Environment").texture = load("res://Sprites/Paint Bucket/Environment/Wave.png")
 		if current_color == "Yellow":
 			palette = load("res://Sprites/Paint Bucket/Palettes/Yellow.png")
+			paint_instance.get_node("Environment").texture = load("res://Sprites/Paint Bucket/Environment/Cactus.png")
+		if current_color == "Pink":
+			palette = load("res://Sprites/Paint Bucket/Palettes/Pink.png")
 		if current_color == "Green":
 			palette = load("res://Sprites/Paint Bucket/Palettes/Green.png")
 			paint_instance.get_node("Environment").texture = load("res://Sprites/Paint Bucket/Environment/Trees.png")
+		if current_color == "White":
+			palette = load("res://Sprites/Paint Bucket/Palettes/White.png")
+			paint_instance.get_node("Environment").texture = load("res://Sprites/Paint Bucket/Environment/Mountains.png")
+		if current_color == "Navy":
+			palette = load("res://Sprites/Paint Bucket/Palettes/Navy.png")
+			paint_instance.get_node("Environment").texture = load("res://Sprites/Paint Bucket/Environment/Kelp.png")
+		if current_color == "Black":
+			palette = load("res://Sprites/Paint Bucket/Palettes/Black.png")
+			paint_instance.get_node("Environment").texture = load("res://Sprites/Paint Bucket/Environment/Cave.png")
 		if current_color == "Orange":
 			palette = load("res://Sprites/Paint Bucket/Palettes/Orange.png")
-		if current_color == "Magenta":
-			palette = load("res://Sprites/Paint Bucket/Palettes/Magneta.png")
+			paint_instance.get_node("Environment").texture = load("res://Sprites/Paint Bucket/Environment/Mesa.png")
+		if current_color == "Light Blue":
+			palette = load("res://Sprites/Paint Bucket/Palettes/Light Blue.png")
+			paint_instance.get_node("Environment").texture = load("res://Sprites/Paint Bucket/Environment/Glacier.png")
 		
 		if randi_range(0, 11) == 6:
 				paint_instance.get_node("Environment").show()
+				paint_instance.environment_shown = true
 		
 		paint_instance.get_node("Sprite2D2").material = PaletteMaterial.new()
 		paint_instance.get_node("Sprite2D").material = PaletteMaterial.new()
