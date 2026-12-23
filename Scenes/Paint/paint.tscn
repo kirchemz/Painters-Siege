@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ujrpf64r2ah"]
 
 [ext_resource type="Script" uid="uid://vrs1twpulcy0" path="res://addons/PaletteSwapShader/PaletteMaterial.gd" id="1_aswmq"]
-[ext_resource type="Script" uid="uid://cb87cpoejlx7v" path="res://Scenes/Paint/paint.gd" id="1_gbwaf"]
+[ext_resource type="Script" uid="uid://cb87cpoejlx7v" path="res://Scripts/Paint/paint.gd" id="1_gbwaf"]
 [ext_resource type="Texture2D" uid="uid://cl347b1w725h5" path="res://Sprites/Paint/Paint Outline.png" id="2_gbwaf"]
 [ext_resource type="Texture2D" uid="uid://bruadlhs2gkic" path="res://Sprites/Paint/Paint Filling.png" id="3_20vas"]
 [ext_resource type="Texture2D" uid="uid://nckfd4juxaue" path="res://Sprites/Paint Bucket/Environment/Wave Anim.png" id="6_eltde"]

@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="Trap Painter"
+config/name="Environment Empire"
 run/main_scene="uid://c16h4sm3g6bcd"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://Misc/icon.svg"

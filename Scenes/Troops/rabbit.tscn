@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://bhqa85di7t7q"]
+
+[ext_resource type="Texture2D" uid="uid://ckwre2ms13tl5" path="res://Sprites/Troops/Rabbit.png" id="1_spqjg"]
+[ext_resource type="Script" uid="uid://dygf4g08bmsqn" path="res://Scripts/Troops/rabbit.gd" id="1_y5v17"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_y5v17"]
+radius = 17.989595
+height = 51.720085
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_d5epe"]
+radius = 34.20526
+
+[node name="Rabbit" type="CharacterBody2D" unique_id=373107726]
+z_index = 5
+script = ExtResource("1_y5v17")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=616925398]
+scale = Vector2(0.8894029, 0.8894029)
+shape = SubResource("CapsuleShape2D_y5v17")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1113478457]
+position = Vector2(2, -6)
+scale = Vector2(0.8894029, 0.8894029)
+texture = ExtResource("1_spqjg")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=96767547]
+scale = Vector2(0.8894029, 0.8894029)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=692641684]
+shape = SubResource("CircleShape2D_d5epe")
+
+[node name="Button" type="Button" parent="." unique_id=47501206]
+modulate = Color(1, 1, 1, 0)
+offset_left = -22.0
+offset_top = -11.0
+offset_right = 13.0
+offset_bottom = 22.0
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

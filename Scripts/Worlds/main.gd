@@ -7,6 +7,8 @@ var total_enemies : int = wave * 5
 var enemies_left : int = total_enemies
 var enemy_spawn_points : int = total_enemies/5
 var painting : bool = false
+var troops_edit : bool = false
+var troop_eraser : bool = false
 var mouse_in_field : bool = false
 var current_color : String = "Red"
 var paint_bucket_size : float = 1
@@ -15,6 +17,12 @@ func _ready() -> void:
 	spawn_enemies()
 
 func _process(_delta: float) -> void:
+	if Input.is_action_just_pressed("Paint") and troops_edit and mouse_in_field:
+		var troop = preload("res://Scenes/Troops/troop.tscn")
+		var troop_instance = troop.instantiate()
+		troop_instance.global_position = get_global_mouse_position()
+		Globals.troops_left -= 1
+		add_child(troop_instance)
 	if Input.is_action_pressed("Paint") and painting and mouse_in_field:
 		if current_color == "Red"and Globals.red_left <= 0:
 			return
@@ -22,7 +30,9 @@ func _process(_delta: float) -> void:
 			return
 		if current_color == "Yellow"and Globals.yellow_left <= 0:
 			return
-		if current_color == "Green"and Globals.green_left <= 0:
+		if current_color == "Forest Green"and Globals.forest_green_left <= 0:
+			return
+		if current_color == "Lime Green"and Globals.lime_green_left <= 0:
 			return
 		if current_color == "Navy"and Globals.navy_left <= 0:
 			return
@@ -33,6 +43,8 @@ func _process(_delta: float) -> void:
 		if current_color == "Orange"and Globals.orange_left <= 0:
 			return
 		if current_color == "Black"and Globals.black_left <= 0:
+			return
+		if current_color == "Grey"and Globals.grey_left <= 0:
 			return
 		if current_color == "Light Blue"and Globals.light_blue_left <= 0:
 			return
@@ -48,14 +60,18 @@ func _process(_delta: float) -> void:
 			Globals.yellow_left -= paint_bucket_size
 		if current_color == "White":
 			Globals.white_left -= paint_bucket_size
-		if current_color == "Green":
-			Globals.green_left -= paint_bucket_size
+		if current_color == "Forest Green":
+			Globals.forest_green_left -= paint_bucket_size
+		if current_color == "Lime Green":
+			Globals.lime_green_left -= paint_bucket_size
 		if current_color == "Navy":
 			Globals.navy_left -= paint_bucket_size
 		if current_color == "Black":
 			Globals.black_left -= paint_bucket_size
 		if current_color == "Orange":
 			Globals.orange_left -= paint_bucket_size
+		if current_color == "Grey":
+			Globals.grey_left -= paint_bucket_size
 		if current_color == "Light Blue":
 			Globals.light_blue_left -= paint_bucket_size
 		var palette
@@ -70,9 +86,14 @@ func _process(_delta: float) -> void:
 			paint_instance.get_node("Environment").texture = load("res://Sprites/Paint Bucket/Environment/Cactus.png")
 		if current_color == "Pink":
 			palette = load("res://Sprites/Paint Bucket/Palettes/Pink.png")
-		if current_color == "Green":
-			palette = load("res://Sprites/Paint Bucket/Palettes/Green.png")
+		if current_color == "Grey":
+			palette = load("res://Sprites/Paint Bucket/Palettes/Grey.png")
+		if current_color == "Forest Green":
+			palette = load("res://Sprites/Paint Bucket/Palettes/Forest Green.png")
 			paint_instance.get_node("Environment").texture = load("res://Sprites/Paint Bucket/Environment/Trees.png")
+		if current_color == "Lime Green":
+			palette = load("res://Sprites/Paint Bucket/Palettes/Lime Green.png")
+			paint_instance.get_node("Environment").texture = load("res://Sprites/Paint Bucket/Environment/Meadow.png")
 		if current_color == "White":
 			palette = load("res://Sprites/Paint Bucket/Palettes/White.png")
 			paint_instance.get_node("Environment").texture = load("res://Sprites/Paint Bucket/Environment/Mountains.png")

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ckulbellol2ou"
-path="res://.godot/imported/Green.png-05b3a3dc10d17c1d940687bf45df363e.ctex"
+uid="uid://d2ekk2nd5043q"
+path="res://.godot/imported/Cross.png-aababa0cc94c3792b2e5c3aae2fb7458.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Paint Bucket/Palettes/Green.png"
-dest_files=["res://.godot/imported/Green.png-05b3a3dc10d17c1d940687bf45df363e.ctex"]
+source_file="res://Sprites/UI/Cross.png"
+dest_files=["res://.godot/imported/Cross.png-aababa0cc94c3792b2e5c3aae2fb7458.ctex"]
 
 [params]
 

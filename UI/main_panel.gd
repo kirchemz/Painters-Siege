@@ -10,35 +10,28 @@ func _process(delta: float) -> void:
 	
 	if editing_mode == "Paint":
 		get_parent().get_parent().painting = true
-		if not paint_panel:
-			paint_panel = true
-			var paint = preload("res://UI/paint_edit_panel.tscn")
-			var paint_panel = paint.instantiate()
-			paint_panel.name = "Editing Panel"
-			remove_child($"Editing Panel")
-			add_child(paint_panel)
+		$"Editing Panel".hide()
+		$"Paint Edit Panel".show()
+		$"Troop Edit Panel".hide()
+		
 	
 	if editing_mode == "Troops":
-		if not troop_panel:
-			troop_panel = true
-			var troops = preload("res://UI/troop_edit_panel.tscn")
-			var troops_panel = troops.instantiate()
-			troops_panel.name = "Editing Panel"
-			remove_child($"Editing Panel")
-			add_child(troops_panel)
+		get_parent().get_parent().painting = false
+		$"Editing Panel".hide()
+		$"Paint Edit Panel".hide()
+		$"Troop Edit Panel".show()
 
 
 func _on_paint_pressed() -> void:
 	editing_mode = "Paint"
+	get_parent().get_parent().painting = true
+	get_parent().get_parent().troops_edit = false
 
 
 func _on_troops_pressed() -> void:
 	editing_mode = "Troops"
-
-
-func _on_paint_mix_pressed() -> void:
-	$"Paint Mix2".show()
-
+	get_parent().get_parent().painting = false
+	get_parent().get_parent().troops_edit = false
 
 func _on_paint_button_down() -> void:
 	$Paint.scale = Vector2(1, 1)
@@ -49,8 +42,3 @@ func _on_troops_button_down() -> void:
 	$Troops.scale = Vector2(1, 1)
 func _on_troops_button_up() -> void:
 	$Troops.scale = Vector2(1.245, 1.245)
-
-func _on_paint_mix_button_down() -> void:
-	$"Paint Mix".scale = Vector2(1, 1)
-func _on_paint_mix_button_up() -> void:
-	$"Paint Mix".scale = Vector2(1.245, 1.245)

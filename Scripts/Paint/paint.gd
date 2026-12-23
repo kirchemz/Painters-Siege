@@ -10,24 +10,36 @@ func _process(delta: float) -> void:
 
 func _on_area_entered(area: Area2D) -> void:
 	if "current_color" in area:
-		if current_color == "Red":
+		if current_color == "Forest Green":
+			if area.current_color == "White":
+				current_color = "Lime Green"
+				area.current_color = "Lime Green"
+		elif current_color == "Lime Green":
+			if area.current_color == "Black":
+				current_color = "Forest Green"
+				area.current_color = "Forest Green"
+		elif current_color == "White":
+			if area.current_color == "Black":
+				current_color = "Grey"
+				area.current_color = "Grey"
+		elif current_color == "Red":
 			if area.current_color == "Yellow":
 				current_color = "Orange"
 				area.current_color = "Orange"
 			if area.current_color == "White":
 				current_color = "Pink"
 				area.current_color = "Pink"
-		if current_color == "Blue":
+		elif current_color == "Blue":
 			if area.current_color == "Yellow":
-				current_color = "Green"
-				area.current_color = "Green"
+				current_color = "Forest Green"
+				area.current_color = "Forest Green"
 			elif area.current_color == "White":
 				current_color = "Light Blue"
 				area.current_color = "Light Blue"
 			elif area.current_color == "Black":
 				current_color = "Navy"
 				area.current_color = "Navy"
-			elif area.current_color != "Blue" and area.current_color != "Light Blue" and area.current_color != "Navy" and area.current_color != "Green":
+			elif area.current_color != "Blue" and area.current_color != "Light Blue" and area.current_color != "Navy" and area.current_color != "Forest Green":
 				current_color = "Brown"
 				area.current_color = "Brown"
 		var paint_instance = self
@@ -38,13 +50,18 @@ func _on_area_entered(area: Area2D) -> void:
 		if current_color == "Blue":
 			palette = load("res://Sprites/Paint Bucket/Palettes/Blue.png")
 			paint_instance.get_node("Environment").texture = load("res://Sprites/Paint Bucket/Environment/Wave.png")
+		if current_color == "Lime Green":
+			palette = load("res://Sprites/Paint Bucket/Palettes/Lime Green.png")
+			paint_instance.get_node("Environment").texture = load("res://Sprites/Paint Bucket/Environment/Meadow.png")
+		if current_color == "Grey":
+			palette = load("res://Sprites/Paint Bucket/Palettes/Grey.png")
 		if current_color == "Yellow":
 			palette = load("res://Sprites/Paint Bucket/Palettes/Yellow.png")
 			paint_instance.get_node("Environment").texture = load("res://Sprites/Paint Bucket/Environment/Cactus.png")
 		if current_color == "Pink":
 			palette = load("res://Sprites/Paint Bucket/Palettes/Pink.png")
-		if current_color == "Green":
-			palette = load("res://Sprites/Paint Bucket/Palettes/Green.png")
+		if current_color == "Forest Green":
+			palette = load("res://Sprites/Paint Bucket/Palettes/Forest Green.png")
 			paint_instance.get_node("Environment").texture = load("res://Sprites/Paint Bucket/Environment/Trees.png")
 		if current_color == "Black":
 			palette = load("res://Sprites/Paint Bucket/Palettes/Black.png")
